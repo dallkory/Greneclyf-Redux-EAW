@@ -231,3 +231,310 @@ focus_tree = {
 	}
 }
 
+
+
+# Selenia pre-crusade: separate trees, switched by a country event.
+focus_tree = {
+	id = NCH_crossroads_selenia_intro
+	default = no
+	country = { factor = 0 }
+	initial_show_position = { focus = NCH_sel_beginning }
+	continuous_focus_position = { x = 50 y = 1300 }
+
+	# Начало всех начал
+	focus = {
+		id = NCH_sel_beginning
+		icon = GFX_goal_generic_national_unity
+		x = 8
+		y = 0
+		cost = 10
+		bypass = { always = yes }
+		# TODO: attach the existing investigation chain here or to the entry event.
+		ai_will_do = { factor = 1 }
+	}
+
+	# Предвестники мира
+	focus = {
+		id = NCH_sel_heralds_of_peace
+		icon = GFX_goal_generic_national_unity
+		x = 6
+		y = 1
+		cost = 10
+		prerequisite = { focus = NCH_sel_beginning }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Скованный разум
+	focus = {
+		id = NCH_sel_shackled_mind
+		icon = GFX_goal_generic_national_unity
+		x = 10
+		y = 1
+		cost = 10
+		prerequisite = { focus = NCH_sel_beginning }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Глядя в бездну
+	focus = {
+		id = NCH_sel_gazing_into_abyss
+		icon = GFX_goal_generic_national_unity
+		x = 8
+		y = 2
+		cost = 20
+		prerequisite = { focus = NCH_sel_heralds_of_peace }
+		prerequisite = { focus = NCH_sel_shackled_mind }
+		cancel = { has_country_flag = NCH_selenia_faith_tree_loaded }
+		select_effect = {
+			# Test hook: replace with the existing story event when it is wired.
+			country_event = { id = nch_crossroads_selenia.2 hours = 1 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
+
+focus_tree = {
+	id = NCH_crossroads_selenia_faith
+	default = no
+	country = { factor = 0 }
+	initial_show_position = { focus = NCH_sel_temple_of_new_faith }
+	continuous_focus_position = { x = 50 y = 1300 }
+
+	# Храм новой веры
+	focus = {
+		id = NCH_sel_temple_of_new_faith
+		icon = GFX_goal_generic_national_unity
+		x = 8
+		y = 0
+		cost = 10
+		ai_will_do = { factor = 1 }
+	}
+
+	# Заткнуть королеву!
+	focus = {
+		id = NCH_sel_silence_the_queen
+		icon = GFX_goal_generic_national_unity
+		x = 3
+		y = 1
+		cost = 10
+		prerequisite = { focus = NCH_sel_temple_of_new_faith }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Клятва Искариота
+	focus = {
+		id = NCH_sel_iscariot_oath
+		icon = GFX_goal_generic_national_unity
+		x = 8
+		y = 1
+		cost = 10
+		prerequisite = { focus = NCH_sel_temple_of_new_faith }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Формализация Искариотов
+	focus = {
+		id = NCH_sel_formalise_iscariots
+		icon = GFX_goal_generic_national_unity
+		x = 13
+		y = 1
+		cost = 10
+		prerequisite = { focus = NCH_sel_temple_of_new_faith }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Пророки новой веры
+	focus = {
+		id = NCH_sel_prophets_of_new_faith
+		icon = GFX_goal_generic_national_unity
+		x = 1
+		y = 2
+		cost = 10
+		prerequisite = { focus = NCH_sel_silence_the_queen }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Братство Грифона
+	focus = {
+		id = NCH_sel_griffon_brotherhood
+		icon = GFX_goal_generic_national_unity
+		x = 6
+		y = 2
+		cost = 10
+		prerequisite = { focus = NCH_sel_iscariot_oath }
+		# TODO: dotted links from the side branches are not enforced.
+		ai_will_do = { factor = 1 }
+	}
+
+	# Единство церквей
+	focus = {
+		id = NCH_sel_unity_of_churches
+		icon = GFX_goal_generic_national_unity
+		x = 10
+		y = 2
+		cost = 10
+		prerequisite = { focus = NCH_sel_iscariot_oath }
+		# TODO: dotted links from the side branches are not enforced.
+		ai_will_do = { factor = 1 }
+	}
+
+	# Одержимая
+	focus = {
+		id = NCH_sel_possessed
+		icon = GFX_goal_generic_national_unity
+		x = 15
+		y = 2
+		cost = 10
+		prerequisite = { focus = NCH_sel_formalise_iscariots }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Взять под контроль производства
+	focus = {
+		id = NCH_sel_control_production
+		icon = GFX_goal_generic_national_unity
+		x = 0
+		y = 3
+		cost = 10
+		prerequisite = { focus = NCH_sel_prophets_of_new_faith }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Религиозное образование
+	focus = {
+		id = NCH_sel_religious_education
+		icon = GFX_goal_generic_national_unity
+		x = 3
+		y = 3
+		cost = 10
+		prerequisite = { focus = NCH_sel_prophets_of_new_faith }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Единение орденов
+	focus = {
+		id = NCH_sel_unite_the_orders
+		icon = GFX_goal_generic_national_unity
+		x = 8
+		y = 3
+		cost = 10
+		prerequisite = { focus = NCH_sel_griffon_brotherhood }
+		prerequisite = { focus = NCH_sel_unity_of_churches }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Цена молчания
+	focus = {
+		id = NCH_sel_price_of_silence
+		icon = GFX_goal_generic_national_unity
+		x = 13
+		y = 3
+		cost = 10
+		prerequisite = { focus = NCH_sel_possessed }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Следствие ведут инквизиторы
+	focus = {
+		id = NCH_sel_inquisitors_investigate
+		icon = GFX_goal_generic_national_unity
+		x = 16
+		y = 3
+		cost = 10
+		prerequisite = { focus = NCH_sel_possessed }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Одна маленькая формальность
+	focus = {
+		id = NCH_sel_little_formality
+		icon = GFX_goal_generic_national_unity
+		x = 1
+		y = 4
+		cost = 10
+		prerequisite = { focus = NCH_sel_control_production }
+		prerequisite = { focus = NCH_sel_religious_education }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Чёрный Поход
+	focus = {
+		id = NCH_sel_black_crusade
+		icon = GFX_goal_generic_national_unity
+		x = 8
+		y = 4
+		cost = 10
+		prerequisite = { focus = NCH_sel_unite_the_orders }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Святое войско
+	focus = {
+		id = NCH_sel_holy_army
+		icon = GFX_goal_generic_national_unity
+		x = 15
+		y = 4
+		cost = 10
+		prerequisite = { focus = NCH_sel_price_of_silence }
+		prerequisite = { focus = NCH_sel_inquisitors_investigate }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Взор на Запад
+	focus = {
+		id = NCH_sel_look_west
+		icon = GFX_goal_generic_national_unity
+		x = 8
+		y = 5
+		cost = 10
+		prerequisite = { focus = NCH_sel_little_formality }
+		prerequisite = { focus = NCH_sel_black_crusade }
+		prerequisite = { focus = NCH_sel_holy_army }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Полевые суды
+	focus = {
+		id = NCH_sel_field_courts
+		icon = GFX_goal_generic_national_unity
+		x = 4
+		y = 6
+		cost = 10
+		
+		ai_will_do = { factor = 1 }
+	}
+
+	# Сравнять Мейнджхолд с землёй
+	focus = {
+		id = NCH_sel_raze_maneghold
+		icon = GFX_goal_generic_national_unity
+		x = 8
+		y = 6
+		cost = 10
+		
+		ai_will_do = { factor = 1 }
+	}
+
+	# Жечь и истреблять
+	focus = {
+		id = NCH_sel_burn_and_exterminate
+		icon = GFX_goal_generic_national_unity
+		x = 12
+		y = 6
+		cost = 10
+		
+		ai_will_do = { factor = 1 }
+	}
+
+	# Только начало…
+	focus = {
+		id = NCH_sel_only_the_beginning
+		icon = GFX_goal_generic_national_unity
+		x = 8
+		y = 7
+		cost = 10
+		prerequisite = { focus = NCH_sel_field_courts focus = NCH_sel_raze_maneghold focus = NCH_sel_burn_and_exterminate }
+		# TODO: dotted lines treated as OR for now. Later tree switch not implemented.
+		ai_will_do = { factor = 1 }
+	}
+}
